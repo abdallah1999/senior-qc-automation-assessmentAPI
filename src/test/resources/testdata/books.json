@@ -1,0 +1,18 @@
+[
+  {
+    "id": 101,
+    "title": "Arabic",
+    "description": "A handbook of Arabic",
+    "pageCount": 464,
+    "excerpt": "A guide for Arabic principle",
+    "publishDate": "2026-11-30T10:00:00Z"
+  },
+  {
+    "id": 102,
+    "title": "English",
+    "description": "Your journey to mastery",
+    "pageCount": 352,
+    "excerpt": "Practical advice for Write English",
+    "publishDate": "2026-11-30T11:00:00Z"
+  }
+]
