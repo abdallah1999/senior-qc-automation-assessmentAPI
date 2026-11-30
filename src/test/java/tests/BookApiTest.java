@@ -56,4 +56,51 @@ public class BookApiTest extends BaseTest {
                 "Expected 404 when requesting a non-existing book"
         );
     }
+
+    @Test
+    public void verifyUpdateBook() {
+
+        int bookId = 101;
+
+        Book updatedBook = new Book(
+                bookId,
+                "Updated Book Title",
+                "Updated Book Description",
+                500,
+                "Updated Book Excerpt",
+                "2026-11-30T12:00:00Z"
+        );
+
+        Response response = bookService.updateBook(bookId, updatedBook);
+
+        Assert.assertEquals(response.statusCode(), 200);
+
+        Assert.assertEquals(response.jsonPath().getInt("id"), bookId);
+
+        Assert.assertEquals(
+                response.jsonPath().getString("title"),
+                updatedBook.getTitle()
+        );
+
+        Assert.assertEquals(
+                response.jsonPath().getString("description"),
+                updatedBook.getDescription()
+        );
+
+        Assert.assertEquals(
+                response.jsonPath().getInt("pageCount"),
+                updatedBook.getPageCount()
+        );
+    }
+
+    @Test
+    public void verifyDeleteBook() {
+
+        int bookId = 102;
+
+        Response response = bookService.deleteBook(bookId);
+
+        Assert.assertEquals(response.statusCode(), 200);
+    }
+
 }
